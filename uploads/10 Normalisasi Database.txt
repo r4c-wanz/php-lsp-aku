@@ -1,0 +1,24 @@
+Normalisasi Database
+fungsinya untuk Memecah struktur database agar tidak berantakan dan simpel ngubahnya
+
+satu tabel = barang
+kolom:
+id
+nama_barang
+harga_barang
+penjual_id
+
+barang
+1 - kopi - 2000 - 1
+2 - susu - 3000 - 2
+3 - permen - 1000 - 1
+
+buat satu tabel = penjual
+id
+nama_penjual
+
+penjual
+1 - evanzastore
+2 - destore
+
+Lalu nanti di join maka kita sudah menormalisasi database

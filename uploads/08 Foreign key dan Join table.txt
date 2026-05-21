@@ -1,0 +1,81 @@
+Menambah Foreign Key
+tabel penjual di relasikan dengan tabel barang
+kita buat tabel penjual terlebih dahulu
+
+create table penjual(             
+id int primary key auto_increment,
+nama_penjual varchar(30),         
+alamat varchar(20)                
+);    
+
+lalu buat tabel barang dan definisikan foreign key nya
+create table barang(
+    id int primary key auto_increment,
+    nama_barang varchar(30),
+    harga int,
+    penjual_id int,
+    foreign key(penjual_id) references penjual(id)
+);          
+
+maka saat lihat struktur dengan desc barang maka akan tampil key nya MUL
+
+LALU KITA TAMBAHKAN 2 PENJUAL
+contoh:
++----+--------------+---------+
+| id | nama_penjual | alamat  |
++----+--------------+---------+
+|  1 | ikystore     | tangsel |
+|  2 | aryastore    | XRPL2   |
++----+--------------+---------+
+
+lalu tambahkan 3 barang dengan 2 id milik ikystore, 1 id milik aryastore
+iky jualan diamond, arya jualan barbel
+contoh:
++----+------------------+---------+------------+
+| id | nama_barang      | harga   | penjual_id |
++----+------------------+---------+------------+
+|  1 | diamond 500 biji | 1000000 |          1 |
+|  2 | diamond 100 biji |   20000 |          1 |
+|  3 | barbel 100kg     |  100000 |          2 |
++----+------------------+---------+------------+
+
+lalu kita gabungkan dengan tabel join
+select * from penjual JOIN barang ON barang.penjual_id=penjual.id;
+maka hasilnya
++----+--------------+---------+----+------------------+---------+------------+
+| id | nama_penjual | alamat  | id | nama_barang      | harga   | penjual_id |
++----+--------------+---------+----+------------------+---------+------------+
+|  1 | ikystore     | tangsel |  1 | diamond 500 biji | 1000000 |          1 |
+|  1 | ikystore     | tangsel |  2 | diamond 100 biji |   20000 |          1 |
+|  2 | aryastore    | XRPL2   |  3 | barbel 100kg     |  100000 |          2 |
++----+--------------+---------+----+------------------+---------+------------+
+
+==========================================================================
+
+contoh ada tabel seperti ini
++----+--------------+------------+----+-------------+-------+------------+
+| id | nama_penjual | alamat     | id | nama_barang | harga | penjual_id |
++----+--------------+------------+----+-------------+-------+------------+
+|  1 | ripal        | jl teratai |  1 | coklat      | 10000 |          1 |
+|  1 | ripal        | jl teratai |  3 | keju        |  6000 |          1 |
+|  1 | ripal        | jl teratai |  4 | mesis       |  5000 |          1 |
+|  2 | bonge        | jl kamboja |  2 | susu        | 20000 |          2 |
+|  2 | bonge        | jl kamboja |  5 | rokok       |  2000 |          2 |
+|  2 | bonge        | jl kamboja |  6 | ayam        | 13000 |          2 |
++----+--------------+------------+----+-------------+-------+------------+
+
+Jika kita hanya ingin menampilkan tabel nama_penjual, alamat, nama_barang, dan harga maka kita beri perintah seperti ini
+
+select penjual.nama_penjual, penjual.alamat, barang.nama_barang, barang.harga from penjual join barang on barang.penjual_id=penjual.id;
+
+hasilnya
++--------------+------------+-------------+-------+
+| nama_penjual | alamat     | nama_barang | harga |
++--------------+------------+-------------+-------+
+| ripal        | jl teratai | coklat      | 10000 |
+| ripal        | jl teratai | keju        |  6000 |
+| ripal        | jl teratai | mesis       |  5000 |
+| bonge        | jl kamboja | susu        | 20000 |
+| bonge        | jl kamboja | rokok       |  2000 |
+| bonge        | jl kamboja | ayam        | 13000 |
++--------------+------------+-------------+-------+

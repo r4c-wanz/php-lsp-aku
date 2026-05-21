@@ -1,0 +1,54 @@
+DATABASE
+TABLE
+
+DDL - DML - DCL - TCL
+DDL = DATA DEFINITION LANGUAGE = PERINTAH STRUKTUR DATABASE DAN TABEL
+CONTOH:
+-CREATE DATABASE
+-CREATE TABLE
+-DROP DATABASE
+-DROP TABLE
+-ALTER TABLE
+
+DML = DATA MANIPULATION LANGUAGE
+NAMBAH HAPUS TAMPIL EDIT DATA
+CONTOH
+INSERT INTO
+UPDATE
+DELETE
+SELECT
+
+di perintah SELECT kita bisa nampilin data berdasarkan yang kita mau menggunakan perintah WHERE
+
+delete dan update jangan lupa pakai where
+
+tcl
+transaction control language
+Biasanya Saat kita melakukan perintah DML seperti INSERT, UPDATE, DELETE traksaksi sebenarnya belum dilakukan secara permanen. Artinya operasi tersebut masih bisa di rollback / di batalkan. Dengan perintah tcl kita bisa Rollback (mengembalikan ke data tabel semula)
+
+untuk menjalankan tcl menggunakan perintah
+START TRANSACTION
+
+untuk commit (menyimpan permanen) menggunakan perintah
+COMMIT
+
+
+untuk rollback menggunakan perintah
+ROLLBACK
+
+DCL = DATA CONTROL LANGUAGE
+fungsinya membuat user dan memberikan hak akses (user nya bisa ngapain aja, contoh user hanya bisa lihat data tapi gabisa membuat data) ke user yang sudah dibuat
+
+
+Perintah Union
+Menggabungkan data dari 2 tabel
+
+buat 2 tabel
+penjualan_september_2023
+penjualan_oktober_2023
+
+2 2 nya berisi kolom:
+kode_barang varchar, nama_barang, total_harga
+
+Menggabungkan data
+select * from penjualan_september_2023 union select * from penjualan_oktober_2023;
